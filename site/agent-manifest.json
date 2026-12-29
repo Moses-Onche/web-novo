@@ -1,0 +1,8 @@
+{
+  "networks": [
+    { "name": "harbour_guide", "front_man": "guide", "hocon": "harbour_guide.network.json" }
+  ],
+  "llm_router": { "base_url": "browser://mock", "mock": true },
+  "allowed_peers": ["/mcp"],
+  "deployment": { "mode": "static" }
+}
