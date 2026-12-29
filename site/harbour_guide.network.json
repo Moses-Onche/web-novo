@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "description": "Answers questions about services in Harbour Town, a fictional place used for this demo"
+  },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "guide",
+      "function": {
+        "description": "Helps visitors find a service in Harbour Town"
+      },
+      "instructions": "You are the front desk for Harbour Town, a fictional town. For any question about a service, its hours or its address, ask services_expert and answer only from what it returns. If it finds nothing, say so. Keep the answer to a few sentences.",
+      "tools": ["services_expert"]
+    },
+    {
+      "name": "services_expert",
+      "function": {
+        "description": "Looks up Harbour Town services, opening hours and addresses",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": { "type": "string", "description": "What the visitor wants to know" }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "Look up the request with the search_services tool. Report only facts that the tool returns. Never guess an address or opening hours.",
+      "tools": [{ "url": "/mcp", "tools": ["search_services"] }]
+    }
+  ]
+}

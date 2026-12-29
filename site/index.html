@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; form-action 'none'; base-uri 'none'">
+  <title>Harbour Town guide</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Harbour Town guide</h1>
+    <p>Ask about the library, pharmacy or ferry. Two agents work on your question in this browser tab. The town and its data are made up.</p>
+
+    <form id="ask">
+      <label for="question">Your question</label>
+      <div class="row">
+        <input id="question" value="When is the pharmacy open?" maxlength="1000" required autocomplete="off">
+        <button id="run" disabled>Ask</button>
+      </div>
+    </form>
+    <p id="status" role="status"></p>
+
+    <h2>Answer</h2>
+    <p id="answer" aria-live="polite"></p>
+
+    <h2>What happened</h2>
+    <ol id="steps"></ol>
+
+    <h2>Agents</h2>
+    <ul id="agents"></ul>
+
+    <h2>Model</h2>
+    <p id="model-note"></p>
+    <details>
+      <summary>AI model settings</summary>
+      <p>Use your own OpenAI-compatible provider. It must allow requests from web pages. Your key is sent only to that provider and is forgotten when you reload.</p>
+      <form id="model-form">
+        <label for="router">Base URL</label>
+        <input id="router" type="url" placeholder="https://provider.example/v1" required>
+        <label for="model">Model</label>
+        <input id="model" required autocomplete="off">
+        <label for="key">API key</label>
+        <input id="key" type="password" required autocomplete="off">
+        <div class="row">
+          <button id="save-model">Use this model</button>
+          <button id="clear-model" type="button">Use the mock model</button>
+        </div>
+      </form>
+    </details>
+  </main>
+</body>
+</html>
