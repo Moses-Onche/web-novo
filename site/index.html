@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; form-action 'none'; base-uri 'none'">
+  <meta name="color-scheme" content="light dark">
+  <meta name="text-scale" content="scale">
   <title>Harbour Town guide</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
@@ -13,18 +14,22 @@
   <main>
     <h1>Harbour Town guide</h1>
     <p>Ask about the library, pharmacy or ferry. Two agents work on your question in this browser tab. The town and its data are made up.</p>
+    <noscript><p>This demo needs JavaScript, because the agents run in your browser.</p></noscript>
 
     <form id="ask">
       <label for="question">Your question</label>
       <div class="row">
-        <input id="question" value="When is the pharmacy open?" maxlength="1000" required autocomplete="off">
-        <button id="run" disabled>Ask</button>
+        <input id="question" name="question" value="When is the pharmacy open?" maxlength="1000" required autocomplete="off" enterkeyhint="send">
+        <button id="run" aria-disabled="true">Ask</button>
       </div>
     </form>
-    <p id="status" role="status"></p>
+    <div id="progress">
+      <progress id="working" aria-label="Working" hidden></progress>
+      <p id="status" role="status"></p>
+    </div>
 
     <h2>Answer</h2>
-    <p id="answer" aria-live="polite"></p>
+    <p id="answer"></p>
 
     <h2>What happened</h2>
     <ol id="steps"></ol>
@@ -32,21 +37,21 @@
     <h2>Agents</h2>
     <ul id="agents"></ul>
 
-    <h2>Model</h2>
-    <p id="model-note"></p>
+    <h2 id="model-heading">Model</h2>
+    <p id="model-note" role="status">Using a mock model that runs in this page. It repeats what the tool found and costs nothing.</p>
     <details>
       <summary>AI model settings</summary>
-      <p>Use your own OpenAI-compatible provider. It must allow requests from web pages. Your key is sent only to that provider and is forgotten when you reload.</p>
-      <form id="model-form">
-        <label for="router">Base URL</label>
-        <input id="router" type="url" placeholder="https://provider.example/v1" required>
+      <p>Use your own OpenAI-compatible provider. It must allow requests from web pages. Your key is sent only to that provider and is forgotten when you reload. All fields are required.</p>
+      <form id="model-form" method="post" aria-labelledby="model-heading">
+        <label for="router">Base URL, such as https://provider.example/v1</label>
+        <input id="router" name="router" type="url" required autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">
         <label for="model">Model</label>
-        <input id="model" required autocomplete="off">
+        <input id="model" name="model" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">
         <label for="key">API key</label>
-        <input id="key" type="password" required autocomplete="off">
+        <input id="key" name="key" type="password" required autocomplete="off" enterkeyhint="done">
         <div class="row">
-          <button id="save-model">Use this model</button>
-          <button id="clear-model" type="button">Use the mock model</button>
+          <button id="save-model" aria-disabled="true">Use this model</button>
+          <button id="clear-model" type="button" aria-disabled="true">Use the mock model</button>
         </div>
       </form>
     </details>

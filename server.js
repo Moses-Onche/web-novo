@@ -7,6 +7,22 @@ import { handleMcp } from "./services-tool.js";
 
 const SITE = fileURLToPath(new URL("./site", import.meta.url));
 const MAX_BODY = 64 * 1024;
+// connect-src allows any HTTPS host because visitors choose their own model provider.
+const CSP = [
+  "default-src 'none'", "script-src 'self'", "style-src 'self'", "img-src data:",
+  "connect-src 'self' https: http://localhost:* http://127.0.0.1:*",
+  "form-action 'none'", "base-uri 'none'", "frame-ancestors 'none'",
+  "require-trusted-types-for 'script'", "trusted-types 'none'",
+].join("; ");
+const SECURITY_HEADERS = {
+  "Content-Security-Policy": CSP,
+  "Cross-Origin-Opener-Policy": "same-origin",
+  "Cross-Origin-Resource-Policy": "same-origin",
+  "Permissions-Policy": "camera=(), geolocation=(), microphone=()",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+};
 const TYPES = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -16,7 +32,7 @@ const TYPES = {
 };
 
 function send(res, status, body = "", type = "text/plain; charset=utf-8", headers = {}) {
-  res.writeHead(status, { "Content-Type": type, "X-Content-Type-Options": "nosniff", ...headers });
+  res.writeHead(status, { "Content-Type": type, ...SECURITY_HEADERS, ...headers });
   res.end(body);
 }
 
@@ -60,7 +76,9 @@ async function serveFile(req, res, pathname) {
   }
   if (!file.startsWith(SITE + sep)) return send(res, 404, "Not found");
   // Peer sites must be able to read the published agent files (spec section 3.3).
-  const headers = extname(file) === ".json" ? { "Access-Control-Allow-Origin": "*" } : {};
+  const headers = extname(file) === ".json" 
+    ? { "Access-Control-Allow-Origin": "*", "Cross-Origin-Resource-Policy": "cross-origin" }
+    : {};
   try {
     const body = await readFile(file);
     return send(res, 200, req.method === "HEAD" ? "" : body, TYPES[extname(file)] || "text/plain; charset=utf-8", headers);

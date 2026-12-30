@@ -62,4 +62,8 @@ test("the server limits who can call the tool and what it serves", async (t) => 
 
   const manifest = await fetch(`${base}/agent-manifest.json`);
   assert.equal(manifest.headers.get("access-control-allow-origin"), "*");
+  assert.equal(manifest.headers.get("cross-origin-resource-policy"), "cross-origin");
+  const page = await fetch(base);
+  assert.match(page.headers.get("content-security-policy"), /frame-ancestors 'none'.*require-trusted-types-for 'script'/);
+  assert.equal(page.headers.get("cross-origin-resource-policy"), "same-origin");
 });
